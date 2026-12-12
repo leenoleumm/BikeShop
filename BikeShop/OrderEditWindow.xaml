@@ -1,0 +1,190 @@
+﻿<Window x:Class="BikeShop.OrderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BikeShop"
+        mc:Ignorable="d"
+        Title="Редактирование заказа"
+        Height="720"
+        Width="850"
+        MinHeight="650"
+        MinWidth="750"
+        WindowStartupLocation="CenterOwner"
+        Icon="/BikeShop;component/Images/icon.ico"
+        Background="#FFFFFF">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="WindowTitleTextBlock"
+                   Text="Добавление заказа"
+                   FontSize="25"
+                   FontWeight="Bold"
+                   Margin="0,0,0,15"/>
+
+        <Grid Grid.Row="1" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Margin="0,0,15,0">
+                <TextBlock Text="Номер заказа"/>
+                <TextBox x:Name="OrderNumberTextBox"
+                         Height="32"
+                         Margin="0,5,0,10"/>
+
+                <TextBlock Text="Клиент"/>
+                <ComboBox x:Name="UserComboBox"
+                          Height="32"
+                          DisplayMemberPath="FullName"
+                          SelectedValuePath="Id"
+                          Margin="0,5,0,10"/>
+
+                <TextBlock Text="Пункт выдачи"/>
+                <ComboBox x:Name="PickupPointComboBox"
+                          Height="32"
+                          DisplayMemberPath="Address"
+                          SelectedValuePath="Id"
+                          Margin="0,5,0,10"/>
+
+                <TextBlock Text="Статус заказа"/>
+                <ComboBox x:Name="StatusComboBox"
+                          Height="32"
+                          DisplayMemberPath="Name"
+                          SelectedValuePath="Id"
+                          Margin="0,5,0,10"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Дата заказа"/>
+                <DatePicker x:Name="OrderDatePicker"
+                            Height="32"
+                            Margin="0,5,0,10"/>
+
+                <TextBlock Text="Дата выдачи"/>
+                <DatePicker x:Name="DeliveryDatePicker"
+                            Height="32"
+                            Margin="0,5,0,10"/>
+
+                <TextBlock Text="Код получения"/>
+                <TextBox x:Name="PickupCodeTextBox"
+                         Height="32"
+                         Margin="0,5,0,10"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Состав заказа"
+                       FontSize="17"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,10"/>
+
+            <DataGrid x:Name="OrderItemsDataGrid"
+          Grid.Row="1"
+          AutoGenerateColumns="False"
+          IsReadOnly="True"
+          CanUserAddRows="False"
+          SelectionMode="Single"
+          Margin="0,10,0,10">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Артикул"
+                            Binding="{Binding Article}"
+                            Width="120"/>
+
+                    <DataGridTextColumn Header="Наименование"
+                            Binding="{Binding ProductName}"
+                            Width="*"/>
+
+                    <DataGridTextColumn Header="Цена"
+                            Binding="{Binding Price, StringFormat=N2}"
+                            Width="110"/>
+
+                    <DataGridTextColumn Header="Количество"
+                            Binding="{Binding Quantity}"
+                            Width="110"/>
+
+                    <DataGridTextColumn Header="Сумма"
+                            Binding="{Binding Total, StringFormat=N2}"
+                            Width="120"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <Grid Grid.Row="2" Margin="0,10,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <ComboBox x:Name="ProductComboBox"
+                          Height="35"
+                          DisplayMemberPath="Article"
+                          SelectedValuePath="Id"
+                          VerticalContentAlignment="Center"
+                          Margin="0,0,10,0"/>
+
+                <TextBox x:Name="QuantityTextBox"
+                         Grid.Column="1"
+                         Height="35"
+                         Text="1"
+                         VerticalContentAlignment="Center"
+                         Margin="0,0,10,0"/>
+
+                <Button Grid.Column="2"
+                        Content="Добавить"
+                        Height="35"
+                        Padding="12,0"
+                        Margin="0,0,10,0"
+                        Background="#4B0082"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Click="AddItemButton_Click"/>
+
+                <Button Grid.Column="3"
+                        Content="Убрать"
+                        Height="35"
+                        Padding="12,0"
+                        Background="#B22222"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Click="RemoveItemButton_Click"/>
+            </Grid>
+        </Grid>
+
+        <StackPanel Grid.Row="3"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,20,0,0">
+
+            <Button Content="Сохранить"
+                    Width="120"
+                    Height="38"
+                    Margin="0,0,10,0"
+                    Background="#4B0082"
+                    Foreground="White"
+                    BorderThickness="0"
+                    Click="SaveButton_Click"/>
+
+            <Button Content="Отмена"
+                    Width="100"
+                    Height="38"
+                    Background="#DDDDDD"
+                    BorderThickness="0"
+                    Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

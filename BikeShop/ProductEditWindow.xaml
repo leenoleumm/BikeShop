@@ -1,0 +1,181 @@
+﻿<Window x:Class="BikeShop.ProductEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BikeShop"
+        mc:Ignorable="d"
+        Title="Товар"
+        Height="720"
+        Width="850"
+        MinHeight="650"
+        MinWidth="750"
+        WindowStartupLocation="CenterOwner"
+        Icon="/BikeShop;component/Images/icon.ico"
+        ResizeMode="CanResize"
+        Background="#FFFFFF">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="WindowTitleTextBlock"
+                   Text="Добавление товара"
+                   FontSize="25"
+                   FontWeight="Bold"
+                   Margin="0,0,0,20"/>
+
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="3*"/>
+                    <ColumnDefinition Width="2*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Margin="0,0,20,0">
+
+                    <TextBlock x:Name="IdLabel" Text="ID"/>
+                    <TextBox x:Name="IdTextBox"
+                             IsReadOnly="True"
+                             Height="32"
+                             Margin="0,5,0,12"/>
+
+                    <TextBlock Text="Артикул"/>
+                    <TextBox x:Name="ArticleTextBox"
+                             Height="32"
+                             Margin="0,5,0,12"/>
+
+                    <TextBlock Text="Наименование"/>
+                    <TextBox x:Name="NameTextBox"
+                             Height="32"
+                             Margin="0,5,0,12"/>
+
+                    <TextBlock Text="Единица измерения"/>
+                    <TextBox x:Name="UnitTextBox"
+                             Height="32"
+                             Margin="0,5,0,12"/>
+
+                    <TextBlock Text="Цена"/>
+                    <TextBox x:Name="PriceTextBox"
+                             Height="32"
+                             Margin="0,5,0,12"/>
+
+                    <TextBlock Text="Категория"/>
+                    <ComboBox x:Name="CategoryComboBox"
+                              Height="32"
+                              DisplayMemberPath="Name"
+                              SelectedValuePath="Id"
+                              Margin="0,5,0,12"/>
+
+                    <TextBlock Text="Производитель"/>
+                    <ComboBox x:Name="ManufacturerComboBox"
+                              Height="32"
+                              DisplayMemberPath="Name"
+                              SelectedValuePath="Id"
+                              Margin="0,5,0,12"/>
+
+                    <TextBlock Text="Поставщик"/>
+                    <ComboBox x:Name="SupplierComboBox"
+                              Height="32"
+                              DisplayMemberPath="Name"
+                              SelectedValuePath="Id"
+                              Margin="0,5,0,12"/>
+
+                    <TextBlock Text="Скидка (%)"/>
+                    <TextBox x:Name="DiscountTextBox"
+                             Height="32"
+                             Margin="0,5,0,12"/>
+
+                    <TextBlock Text="Количество на складе"/>
+                    <TextBox x:Name="StockQuantityTextBox"
+                             Height="32"
+                             Margin="0,5,0,12"/>
+
+                    <TextBlock Text="Описание"/>
+                    <TextBox x:Name="DescriptionTextBox"
+                             Height="100"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto"
+                             Margin="0,5,0,12"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1">
+
+                    <TextBlock Text="Изображение товара"
+                               FontWeight="SemiBold"
+                               FontSize="16"
+                               Margin="0,0,0,12"/>
+
+                    <Border Background="White"
+                            BorderBrush="#CCCCCC"
+                            BorderThickness="1"
+                            Height="220"
+                            Padding="5">
+                        <Image x:Name="ProductImage"
+                               Stretch="Uniform"/>
+                    </Border>
+
+                    <Button Content="Выбрать изображение"
+                            Height="38"
+                            Margin="0,12,0,10"
+                            Background="#4B0082"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Click="SelectImageButton_Click"/>
+
+                    <TextBlock x:Name="ImagePathTextBlock"
+                               Text="Изображение не выбрано"
+                               TextWrapping="Wrap"
+                               Foreground="Gray"/>
+
+                    <TextBlock Text="Допустимый размер изображения: 300 × 200 пикселей."
+                               TextWrapping="Wrap"
+                               Margin="0,15,0,0"
+                               Foreground="Gray"/>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <Grid Grid.Row="2" Margin="0,20,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="DeleteProductButton"
+                    Content="Удалить"
+                    Width="110"
+                    Height="38"
+                    HorizontalAlignment="Left"
+                    Background="#B22222"
+                    Foreground="White"
+                    BorderThickness="0"
+                    Click="DeleteProductButton_Click"
+                    Visibility="Collapsed"/>
+
+            <Button Content="Сохранить"
+                    Grid.Column="1"
+                    Width="120"
+                    Height="38"
+                    Margin="0,0,10,0"
+                    Background="#4B0082"
+                    Foreground="White"
+                    BorderThickness="0"
+                    Click="SaveButton_Click"/>
+
+            <Button Content="Отмена"
+                    Grid.Column="2"
+                    Width="100"
+                    Height="38"
+                    Background="#DDDDDD"
+                    BorderThickness="0"
+                    Click="CancelButton_Click"/>
+        </Grid>
+    </Grid>
+</Window>

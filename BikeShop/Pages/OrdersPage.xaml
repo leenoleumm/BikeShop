@@ -1,0 +1,113 @@
+﻿<Page x:Class="BikeShop.Pages.OrdersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:BikeShop.Pages"
+      mc:Ignorable="d" 
+      Title="Заказы"
+      Background="#FFFFFF">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Заказы"
+                   FontSize="25"
+                   FontWeight="Bold"
+                   Margin="0,0,0,15"/>
+
+        <Grid Grid.Row="1" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="SearchTextBox"
+                     Height="35"
+                     FontSize="14"
+                     Padding="8"
+                     VerticalContentAlignment="Center"
+                     Margin="0,0,10,0"
+                     ToolTip="Поиск по номеру заказа, артикулу и статусу"
+                     TextChanged="SearchTextBox_TextChanged"/>
+
+            <Button x:Name="AddOrderButton"
+                    Grid.Column="1"
+                    Content="Добавить заказ"
+                    Height="35"
+                    Padding="15,0"
+                    Margin="0,0,10,0"
+                    Background="#4B0082"
+                    Foreground="White"
+                    BorderThickness="0"
+                    Click="AddOrderButton_Click"
+                    Visibility="Collapsed"/>
+
+            <Button x:Name="DeleteOrderButton"
+                    Grid.Column="2"
+                    Content="Удалить заказ"
+                    Height="35"
+                    Padding="15,0"
+                    Background="#B22222"
+                    Foreground="White"
+                    BorderThickness="0"
+                    Click="DeleteOrderButton_Click"
+                    Visibility="Collapsed"/>
+        </Grid>
+
+        <DataGrid x:Name="OrdersDataGrid"
+                  Grid.Row="2"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal"
+                  Background="White"
+                  BorderThickness="0"
+                  FontSize="13"
+                  RowHeight="45"
+                  MouseDoubleClick="OrdersDataGrid_MouseDoubleClick">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№ заказа"
+                                    Binding="{Binding OrderNumber}"
+                                    Width="90"/>
+
+                <DataGridTextColumn Header="Артикулы товаров"
+                                    Binding="{Binding Articles}"
+                                    Width="2*"/>
+
+                <DataGridTextColumn Header="Статус"
+                                    Binding="{Binding StatusName}"
+                                    Width="1.2*"/>
+
+                <DataGridTextColumn Header="Пункт выдачи"
+                                    Binding="{Binding PickupAddress}"
+                                    Width="2*"/>
+
+                <DataGridTextColumn Header="Клиент"
+                                    Binding="{Binding UserName}"
+                                    Width="1.5*"/>
+
+                <DataGridTextColumn Header="Дата заказа"
+                                    Binding="{Binding OrderDate, StringFormat={}{0:dd.MM.yyyy}}"
+                                    Width="110"/>
+
+                <DataGridTextColumn Header="Дата выдачи"
+                                    Binding="{Binding DeliveryDate, StringFormat={}{0:dd.MM.yyyy}}"
+                                    Width="110"/>
+
+                <DataGridTextColumn Header="Код получения"
+                                    Binding="{Binding PickupCode}"
+                                    Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>

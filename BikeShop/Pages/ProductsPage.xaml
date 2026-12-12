@@ -1,0 +1,182 @@
+﻿<Page x:Class="BikeShop.Pages.ProductsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:BikeShop.Pages"
+      mc:Ignorable="d" 
+      Title="Товары"
+      Background="#FFFFFF">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Каталог товаров"
+                   FontSize="25"
+                   FontWeight="Bold"
+                   Foreground="#333333"
+                   Margin="0,0,0,15"/>
+
+        <Grid Grid.Row="1" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="1.2*"/>
+                <ColumnDefinition Width="1.2*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="SearchTextBox"
+                     Height="35"
+                     FontSize="14"
+                     Padding="8"
+                     VerticalContentAlignment="Center"
+                     Margin="0,0,10,0"
+                     ToolTip="Поиск по товарам"
+                     TextChanged="SearchTextBox_TextChanged"/>
+
+            <ComboBox x:Name="DiscountComboBox"
+                      Grid.Column="1"
+                      Height="35"
+                      Margin="0,0,10,0"
+                      VerticalContentAlignment="Center"
+                      SelectionChanged="DiscountComboBox_SelectionChanged">
+                <ComboBoxItem Content="Все диапазоны" IsSelected="True"/>
+                <ComboBoxItem Content="0-11.99%"/>
+                <ComboBoxItem Content="12-18.99%"/>
+                <ComboBoxItem Content="19% и более"/>
+            </ComboBox>
+
+            <ComboBox x:Name="SortComboBox"
+                      Grid.Column="2"
+                      Height="35"
+                      Margin="0,0,10,0"
+                      VerticalContentAlignment="Center"
+                      SelectionChanged="SortComboBox_SelectionChanged">
+                <ComboBoxItem Content="Без сортировки" IsSelected="True"/>
+                <ComboBoxItem Content="Цена: по возрастанию"/>
+                <ComboBoxItem Content="Цена: по убыванию"/>
+                <ComboBoxItem Content="Количество: по возрастанию"/>
+                <ComboBoxItem Content="Количество: по убыванию"/>
+                <ComboBoxItem Content="Скидка: по возрастанию"/>
+                <ComboBoxItem Content="Скидка: по убыванию"/>
+            </ComboBox>
+
+            <Button x:Name="AddProductButton"
+                    Grid.Column="3"
+                    Content="Добавить товар"
+                    Height="35"
+                    Padding="15,0"
+                    Background="#4B0082"
+                    Foreground="White"
+                    BorderThickness="0"
+                    Click="AddProductButton_Click"
+                    Visibility="Collapsed"/>
+        </Grid>
+
+        <DataGrid x:Name="ProductsDataGrid"
+                  Grid.Row="2"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal"
+                  RowHeight="95"
+                  FontSize="13"
+                  Background="White"
+                  BorderThickness="0"
+                  MouseDoubleClick="ProductsDataGrid_MouseDoubleClick">
+
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsHighDiscount}"
+             Value="True">
+                            <Setter Property="Background" Value="#483D8B"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </DataTrigger>
+                        
+                        <DataTrigger Binding="{Binding Product.StockQuantity}"
+                                     Value="0">
+                            <Setter Property="Background" Value="#DCDCDC"/>
+                            <Setter Property="Foreground" Value="Black"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+
+            <DataGrid.Columns>
+
+                <DataGridTemplateColumn Header="Фото" Width="100">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Image Source="{Binding ImageSource}"
+                                   Width="85"
+                                   Height="75"
+                                   Stretch="Uniform"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTextColumn Header="Артикул"
+                                    Binding="{Binding Product.Article}"
+                                    Width="90"/>
+
+                <DataGridTextColumn Header="Наименование"
+                                    Binding="{Binding Product.Name}"
+                                    Width="2*"/>
+
+                <DataGridTextColumn Header="Категория"
+                                    Binding="{Binding CategoryName}"
+                                    Width="1.5*"/>
+
+                <DataGridTextColumn Header="Описание"
+                                    Binding="{Binding Product.Description}"
+                                    Width="2*"/>
+
+                <DataGridTextColumn Header="Производитель"
+                                    Binding="{Binding ManufacturerName}"
+                                    Width="1.2*"/>
+
+                <DataGridTextColumn Header="Поставщик"
+                                    Binding="{Binding SupplierName}"
+                                    Width="1.2*"/>
+
+                <DataGridTemplateColumn Header="Цена" Width="115">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Product.Price, StringFormat={}{0:N2} руб.}"
+                                           Foreground="Red"
+                                           TextDecorations="Strikethrough"
+                                           Visibility="{Binding DiscountVisibility}"/>
+                                <TextBlock Text="{Binding FinalPrice, StringFormat={}{0:N2} руб.}"
+                                           Foreground="Black"
+                                           FontWeight="Bold"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTextColumn Header="Ед."
+                                    Binding="{Binding Product.Unit}"
+                                    Width="45"/>
+
+                <DataGridTextColumn Header="На складе"
+                                    Binding="{Binding Product.StockQuantity}"
+                                    Width="75"/>
+
+                <DataGridTextColumn Header="Скидка"
+                                    Binding="{Binding Product.Discount, StringFormat={}{0}%}"
+                                    Width="65"/>
+
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>
